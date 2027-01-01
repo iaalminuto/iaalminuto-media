@@ -1,0 +1,145 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face { font-family: InterV; font-weight: 100 900; src: url('file:///home/user/iaalminuto-instagram/instagram/marca/fuentes/inter-latin-wght-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: InterV; font-weight: 100 900; src: url('file:///home/user/iaalminuto-instagram/instagram/marca/fuentes/inter-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #222; }
+:root {  --c: #8b6cff; --W: 1600px; --H: 900px; --pt: 0px; --pr: 0px; --pb: 0px; --pl: 0px; }
+.slide { width: var(--W); height: var(--H); position: relative; overflow: hidden; font-family: InterV, Inter, sans-serif;
+  --ink: #000; --paper: #fff; --body2: #3a3a40; --muted: #6a6a74; --line: #e4e4e8; --card: #f3f3f5;
+  background: var(--paper); color: var(--ink); margin-bottom: 40px; }
+.slide.oscuro { --ink: #fff; --paper: #000; --body2: #c9c9d1; --muted: #9c9ca6; --line: #2a2a30; --card: #111; }
+h1, h2, .lead, .q { text-wrap: balance; }
+p { text-wrap: pretty; }
+mark { background: none; color: var(--c); }
+.xcard mark { color: #fff; } /* en X, todo el texto en blanco (Álvaro, 18-11-2026) */
+strong { color: var(--ink); font-weight: 750; }
+
+/* Zona útil (en TikTok deja libres las zonas que tapa la app) */
+.safe { position: absolute; top: var(--pt); right: var(--pr); bottom: var(--pb); left: var(--pl); display: flex; flex-direction: column; padding: 64px 72px; }
+
+/* Cabecera de marca: logo de la web (cuadrado redondeado con la L) + "IA al Minuto" */
+.brand { display: flex; align-items: center; gap: 18px; }
+.logo { width: 64px; height: 64px; border-radius: 16px; background: var(--ink); overflow: hidden; flex: none; }
+.logo img { width: 100%; height: 100%; display: block; }
+.slide.oscuro .logo img, .band .logo img { filter: invert(1); }
+.brand .name { font-weight: 800; font-size: 36px; letter-spacing: -0.03em; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.count { font-weight: 700; font-size: 26px; color: var(--muted); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+
+/* Chip de categoría: cuadradito de color + mayúsculas espaciadas */
+.chip { display: inline-flex; align-items: center; gap: 14px; font-weight: 800; font-size: 26px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.chip::before { content: ''; width: 18px; height: 18px; border-radius: 4px; background: var(--c); }
+
+/* Botón "Desliza" (como "Suscríbete" de la web) */
+.pill { display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 18px 34px; font-weight: 750; font-size: 28px; background: var(--ink); color: var(--paper); }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; border-top: 2px solid var(--line); }
+.foot .src { font-size: 24px; color: var(--muted); font-weight: 500; line-height: 1.3; }
+.foot .src b { color: var(--ink); font-weight: 700; }
+
+/* ---------- Portada ---------- */
+.cover { background: #000; color: #fff; --ink: #fff; --paper: #000; --muted: #9c9ca6; }
+.cover .photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.cover .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.0) 30%, rgba(0,0,0,.55) 52%, rgba(0,0,0,.92) 70%, #000 82%); }
+/* Portada sin foto: el degradado con puntos de las portadas de la web */
+.gen { position: absolute; inset: 0; background: radial-gradient(60% 45% at 28% 22%, color-mix(in srgb, var(--c) 95%, #fff 5%) 0%, color-mix(in srgb, var(--c) 45%, transparent) 38%, transparent 70%), radial-gradient(50% 40% at 80% 60%, color-mix(in srgb, var(--c) 40%, transparent), transparent 70%), #0b0b0d; }
+.gen::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.22) 1.4px, transparent 1.6px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 75%); }
+.gen .glyph { position: absolute; right: 50px; top: calc(var(--pt) + 150px); font-weight: 900; font-size: 380px; letter-spacing: -0.06em; color: rgba(255,255,255,.08); line-height: .8; }
+.gen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,.75) 62%, #000 80%); }
+/* Franja negra de "Última hora", como el teletipo de la web */
+.band { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--pt) + 112px); padding-top: var(--pt) !important; background: #000; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; color: #fff; --ink: #fff; z-index: 2; }
+.band .logo { width: 58px; height: 58px; background: #fff; border-radius: 15px; }
+.band .live { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 24px; letter-spacing: .1em; text-transform: uppercase; }
+.band .live::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.18); }
+.band .live span { color: #9c9ca6; font-weight: 600; letter-spacing: .04em; text-transform: none; margin-left: 6px; }
+.cover .text { position: absolute; left: var(--pl); right: var(--pr); bottom: var(--pb); padding: 0 72px 64px; z-index: 2; display: flex; flex-direction: column; gap: 26px; }
+.cover h1 { font-weight: 900; letter-spacing: -0.04em; line-height: 1.0; font-size: var(--h1, 112px); }
+.cover .lead { font-size: 34px; line-height: 1.32; color: #c9c9d1; font-weight: 500; max-width: 92%; }
+.cover .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.cover .row .web { font-weight: 700; font-size: 26px; color: #9c9ca6; letter-spacing: .02em; }
+.cover .pill { background: #fff; color: #000; }
+.credito { position: absolute; right: calc(var(--pr) + 24px); top: calc(var(--pt) + 28px); z-index: 2; font-size: 20px; color: rgba(255,255,255,.75); background: rgba(0,0,0,.45); padding: 6px 12px; border-radius: 8px; font-weight: 500; }
+
+/* ---------- Interiores ---------- */
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 34px; min-height: 0; padding: 36px 0; }
+.body h2 { font-weight: 850; font-size: var(--h2, 74px); letter-spacing: -0.035em; line-height: 1.04; }
+.body .txt { display: flex; flex-direction: column; gap: 22px; }
+.body p { font-size: var(--p, 40px); line-height: 1.4; color: var(--body2); font-weight: 420; }
+.media { border-radius: 28px; overflow: hidden; background: var(--card); flex: 0 1 auto; min-height: 0; display: flex; }
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media.contain img { object-fit: contain; }
+.media .cap { position: absolute; }
+.dato { display: flex; flex-direction: column; gap: 6px; }
+.dato .n { white-space: nowrap; font-weight: 900; font-size: var(--dato, 190px); letter-spacing: -0.06em; line-height: .9; color: var(--c); }
+.dato .pie { font-size: 34px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.puntos { list-style: none; display: flex; flex-direction: column; gap: 26px; }
+.puntos li { display: flex; gap: 24px; align-items: flex-start; font-size: var(--p, 40px); line-height: 1.35; color: var(--body2); }
+.puntos .ic { flex: none; width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); margin-top: 2px; }
+.puntos .ic.si { color: #16a874; background: rgba(34,195,138,.16); }
+.puntos .ic.no { color: #ff4d5e; background: rgba(255,77,94,.16); }
+.puntos .ic svg { width: 34px; height: 34px; }
+
+/* ---------- Bloques visuales de los interiores ---------- */
+.tile { flex: none; display: grid; place-items: center; border-radius: 22px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+.tile svg { width: 58%; height: 58%; }
+.iconos { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 22px; }
+.iconos .it { display: flex; flex-direction: column; gap: 22px; padding: 38px 32px; border-radius: 26px; background: var(--card); border: 2px solid var(--line); }
+.iconos .it .tile { width: 112px; height: 112px; }
+.iconos .it b { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: var(--ink); }
+.iconos .it small { font-size: 27px; color: var(--muted); line-height: 1.3; font-weight: 500; }
+.iconos.fila { grid-template-columns: 1fr; }
+.iconos.fila .it { flex-direction: row; align-items: center; gap: 28px; padding: 30px 32px; }
+.iconos.fila .it .tile { width: 96px; height: 96px; }
+.iconos.fila .it div { display: flex; flex-direction: column; gap: 4px; }
+.flujo { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; padding: 10px 0; }
+.flujo .paso { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.flujo .paso .tile { width: 200px; height: 200px; border-radius: 52px; }
+.flujo .paso:nth-child(odd) .tile { background: var(--ink); color: var(--paper); }
+.flujo .paso:last-child .tile { background: var(--c); color: #000; }
+.flujo .paso b { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
+.flujo .paso small { font-size: 28px; color: var(--muted); line-height: 1.3; font-weight: 500; }
+.flujo .flecha { flex: none; width: 54px; height: 200px; display: grid; place-items: center; color: var(--muted); }
+.flujo .flecha svg { width: 46px; height: 46px; }
+.grafico { display: flex; flex-direction: column; gap: 24px; }
+.grafico .barra { display: flex; flex-direction: column; gap: 10px; }
+.grafico .barra .et { display: flex; justify-content: space-between; font-size: 30px; font-weight: 650; color: var(--ink); }
+.grafico .barra .et span:last-child { font-weight: 850; }
+.grafico .barra .pista { height: 44px; border-radius: 14px; background: var(--card); overflow: hidden; border: 2px solid var(--line); }
+.grafico .barra .rel { height: 100%; border-radius: 12px; background: var(--ink); opacity: .85; }
+.grafico .barra.destacada .rel { background: var(--c); opacity: 1; }
+.dato.con-icono { flex-direction: row; align-items: center; gap: 32px; }
+.dato.con-icono .n { font-size: calc(var(--dato, 190px) * .78); }
+.dato.con-icono .tile { width: 168px; height: 168px; border-radius: 44px; }
+.dato.con-icono > div { display: flex; flex-direction: column; gap: 8px; }
+.q-icono { width: 120px; height: 120px; border-radius: 32px; }
+
+/* ---------- Pregunta (abre debate en comentarios) ---------- */
+.q { font-weight: 900; font-size: 84px; letter-spacing: -0.04em; line-height: 1.02; }
+.opciones { display: flex; flex-direction: column; gap: 22px; }
+.opcion { display: flex; align-items: center; gap: 26px; border: 2px solid var(--line); border-radius: 24px; padding: 28px 32px; font-size: 36px; font-weight: 600; background: var(--card); }
+.opcion .l { flex: none; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: var(--c); color: #000; font-weight: 900; font-size: 34px; }
+.opcion:nth-child(2) .l { background: var(--ink); color: var(--paper); }
+.hint { font-size: 30px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Cierre ---------- */
+.cierre .safe { justify-content: center; align-items: flex-start; gap: 40px; }
+.cierre .logo { width: 150px; height: 150px; border-radius: 38px; }
+.cierre h2 { font-weight: 900; font-size: 104px; letter-spacing: -0.045em; line-height: .98; }
+.cierre p { font-size: 38px; line-height: 1.38; color: var(--body2); max-width: 88%; }
+.cierre .acciones { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.cierre .pill.seguir { background: var(--c); color: #000; font-size: 34px; padding: 22px 44px; }
+.cierre .handle { font-weight: 800; font-size: 34px; }
+.cierre .web { font-size: 30px; color: var(--muted); font-weight: 600; }
+
+/* ---------- X (16:9) ---------- */
+.xcard { background: #000; color: #fff; --ink: #fff; --paper: #000; --muted: #9c9ca6; }
+.xcard .photo { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; background-size: cover; background-position: center; }
+.xcard .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, #000 0%, rgba(0,0,0,.85) 18%, rgba(0,0,0,.1) 55%, rgba(0,0,0,0) 100%); }
+.xcard .gen { background: radial-gradient(45% 60% at 72% 35%, color-mix(in srgb, var(--c) 95%, #fff 5%) 0%, color-mix(in srgb, var(--c) 45%, transparent) 40%, transparent 72%), radial-gradient(40% 50% at 95% 90%, color-mix(in srgb, var(--c) 40%, transparent), transparent 70%), #0b0b0d; }
+.xcard .gen .glyph { top: 120px; right: 60px; font-size: 420px; }
+.xcard .gen::after { background: linear-gradient(to right, #000 22%, rgba(0,0,0,.55) 48%, transparent 75%); }
+.xcard .band { top: 0; height: 100px; padding: 0 48px; }
+.xcard .text { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; padding: 56px 56px 64px; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; }
+.xcard h1 { font-weight: 900; letter-spacing: -0.04em; line-height: 1.0; font-size: 96px; }
+.xcard .web { font-weight: 700; font-size: 26px; color: #9c9ca6; }
+</style></head><body><div class="slide xcard"><div class="photo" style="background-image:url('file:///home/user/iaalminuto-instagram/instagram/carruseles/2027-01-01-1800-apuesta-hawking-openai/assets/x-img.jpg');background-position:center;"></div>
+  <div class="text"><h1 data-fit="">Hawking hizo una apuesta en 1997 y una IA de OpenAI puede haberla resuelto</h1></div></div></body></html>
